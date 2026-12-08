@@ -1,0 +1,2090 @@
+/* Eigenes Gestaltungssystem – keine Farben, Schriften oder Assets der Referenz.
+   Systemschriften, keine Webfonts. Grundmuster wie im Altprojekt, eigene Akzentfarbe (O-16). */
+
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --ink: #1b2130;
+  --ink-soft: #465063;
+  --line: #d9d5c9;
+  --line-strong: #8f98a8;
+  --accent: #0e6464;
+  --accent-strong: #094848;
+  --accent-soft: #e1f0ef;
+  --warm: #8a4a00;
+  --warm-soft: #fbf0de;
+  --reflect: #574a86;
+  --reflect-soft: #f1eef8;
+  --ok: #1d6538;
+  --ok-soft: #e4f3e8;
+  --danger: #9b2f1f;
+  --danger-soft: #fbe9e5;
+  --focus: #0b4f8a;
+  --radius: 14px;
+  --radius-small: 8px;
+  --shadow: 0 1px 2px rgb(27 33 48 / 6%), 0 6px 20px rgb(27 33 48 / 6%);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --nav-height: 58px;
+  --gutter: 16px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* hidden gilt immer – außer bei „until-found“ (verdeckte Kartenrückseiten, von der Browser-Suche auffindbar) */
+[hidden]:not([hidden='until-found']) {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  line-height: 1.25;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-strong);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+/* ---------- Sprunglink ---------- */
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -200px;
+  z-index: 50;
+  background: var(--surface);
+  padding: 12px 18px;
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Kopf ---------- */
+
+.page-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 32px;
+  display: grid;
+  gap: 24px 48px;
+}
+
+@media (min-width: 600px) {
+  .page-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: 56px;
+  }
+}
+
+.page-context {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.page-head h1 {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  margin: 6px 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.page-duration {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-soft);
+}
+
+.page-head-goals {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+}
+
+.goals-intro {
+  font-weight: 700;
+}
+
+.goals {
+  margin: 8px 0 16px;
+  padding-left: 1.3em;
+}
+
+.goals li + li {
+  margin-top: 4px;
+}
+
+.page-privacy {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* ---------- Abschnittsnavigation ---------- */
+
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgb(27 33 48 / 5%);
+}
+
+.section-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px var(--gutter);
+  position: relative;
+}
+
+.nav-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.nav-toggle-prefix {
+  color: var(--ink-soft);
+}
+
+.nav-toggle-icon {
+  margin-left: auto;
+  transition: transform 0.15s;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+}
+
+.nav-list.is-open {
+  display: block;
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: calc(100% - 2px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow);
+  padding: 6px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-small);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav-list a:hover {
+  background: var(--accent-soft);
+}
+
+.nav-list a[aria-current='location'] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.nav-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (min-width: 1080px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  .nav-list a {
+    white-space: nowrap;
+    font-size: 0.95rem;
+    padding: 8px 10px;
+  }
+
+  .nav-list a[aria-current='location'] {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+}
+
+/* ---------- Module ---------- */
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.step {
+  margin-top: 40px;
+}
+
+.bridge {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  margin: 0 4px 14px;
+}
+
+.bridge .icon {
+  color: var(--accent);
+  margin-top: 0.2em;
+}
+
+.module {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 18px 18px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+@media (min-width: 600px) {
+  .module {
+    padding: 32px 36px 24px;
+  }
+}
+
+.module-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.module-count {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.module-head h2 {
+  font-size: clamp(1.45rem, 4vw, 1.85rem);
+  margin: 8px 0 18px;
+}
+
+.module-body > * + * {
+  margin-top: 18px;
+}
+
+.module-body .orig {
+  max-width: 70ch;
+}
+
+.orig-heading {
+  font-size: 1.2rem;
+  color: var(--ink);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--line);
+  margin-top: 28px;
+}
+
+.module-body > .orig-heading:first-child {
+  margin-top: 0;
+}
+
+.module-foot {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.next-link,
+.to-top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent-strong);
+  border: 1px solid transparent;
+}
+
+.next-link:hover,
+.to-top a:hover {
+  background: var(--accent-soft);
+}
+
+.module-error .error-text {
+  display: flex;
+  gap: 8px;
+  color: var(--danger);
+}
+
+/* Ergänzte Hinweise: deutlich vom Originaltext abgesetzt */
+.instruction,
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border-radius: var(--radius-small);
+  padding: 12px 14px;
+  font-size: 0.98rem;
+}
+
+.instruction {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+}
+
+.note {
+  background: var(--warm-soft);
+  border-left: 4px solid var(--warm);
+}
+
+.note-info {
+  background: var(--bg);
+  border-left-color: var(--line-strong);
+}
+
+.instruction .icon,
+.note .icon {
+  margin-top: 0.15em;
+}
+
+/* ---------- Abbildungen (Platzhalter) ---------- */
+
+.figure {
+  margin: 24px 0 0;
+}
+
+.figure-placeholder {
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(45deg, #fbfaf7 0 12px, #f4f2ec 12px 24px);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.figure-icon {
+  width: 2.2em;
+  height: 2.2em;
+}
+
+.figure-marker {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+
+.figure-note {
+  font-size: 0.92rem;
+  max-width: 32ch;
+}
+
+.figure-caption {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- M3: Ebenen-Tabelle, Beispiel-Kacheln ---------- */
+
+/*
+ * Eigener, waagerecht scrollbarer Bereich (A-05, Entscheidung 2026-11-24): Nur wenn die Tabelle breiter ist
+ * als der Platz (gemessen 2026-11-24: unter ca. 373 px), lässt sie sich hier seitlich verschieben. Erkennbar ist das
+ * - an einem Schatten an der Seite, auf der weiterer Inhalt liegt (in jedem Browser; die hellen Verläufe
+ *   wandern mit dem Inhalt und decken den Schatten ab, sobald das Tabellenende erreicht ist),
+ * - an einer dauerhaft sichtbaren Bildlaufleiste (Chrome, Edge, Safari am Desktop).
+ * Per Tastatur: Der Bereich ist fokussierbar (tabindex 0) und lässt sich mit den Pfeiltasten verschieben.
+ * Dieselbe Klasse nutzt M4 für die Auflösungstabellen (A-04, Variante A1); dort ist der Bereich nur dann
+ * Region und per Tab erreichbar, wenn er sich tatsächlich verschieben lässt.
+ */
+.table-scroll {
+  --scroll-cover: var(--surface);
+  overflow-x: auto;
+  border-radius: var(--radius-small);
+  background:
+    linear-gradient(to right, var(--scroll-cover) 45%, rgb(255 255 255 / 0%)) left center / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--scroll-cover) 45%, rgb(255 255 255 / 0%)) right center / 32px 100% no-repeat local,
+    linear-gradient(to right, rgb(31 41 55 / 30%), rgb(31 41 55 / 0%)) left center / 14px 100% no-repeat scroll,
+    linear-gradient(to left, rgb(31 41 55 / 30%), rgb(31 41 55 / 0%)) right center / 14px 100% no-repeat scroll,
+    var(--scroll-cover);
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: var(--ink-soft);
+  border-radius: 999px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .table-scroll {
+    scrollbar-color: var(--ink-soft) var(--bg);
+  }
+}
+
+/*
+ * Tabellentitel bleiben vollständig sichtbar (Korrektur 2026-11-24, Anlass E-42 in M3; ebenso E-124 in M4):
+ * Ein Titel ist höchstens so breit wie der sichtbare Teil des Bereichs (100cqi) und bricht sonst an Leerzeichen um.
+ * Der Innenabstand rechts (16 px, in .level-table caption und .resolution caption) hält ihn vom Randschatten (14 px)
+ * frei. Vorher reichten die Titel bei 320 px bis an den Rand und waren mit fester Seiten-Bildlaufleiste angeschnitten.
+ * Mit position: sticky bleibt ein Titel beim Verschieben links stehen; Browser ohne sticky für Tabellentitel lassen
+ * ihn mitwandern, im Ausgangszustand ist er trotzdem ganz sichtbar. Wortlaut und Tabellenstruktur bleiben unverändert.
+ */
+.table-scroll {
+  container-type: inline-size;
+}
+
+.table-scroll caption {
+  max-width: 100cqi;
+  position: sticky;
+  left: 0;
+}
+
+.level-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.level-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0 16px 8px 0;
+}
+
+.level-table th,
+.level-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  /* keine automatische Silbentrennung (A-05); Umbruch nur an Leerzeichen und vorhandenen Bindestrichen */
+}
+
+.level-table thead th {
+  background: var(--accent-soft);
+}
+
+.level-table tbody th {
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.table-note {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 479px) {
+  /* kompaktere Tabelle (A-05); darunter verschiebt sich, was noch nicht passt, im eigenen Bereich */
+  .level-table table {
+    font-size: 0.84rem;
+  }
+
+  .level-table th,
+  .level-table td {
+    padding: 6px 5px;
+  }
+}
+
+.example-tiles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.example-tiles li {
+  background: var(--bg);
+  border-radius: var(--radius-small);
+  border-top: 3px solid var(--line-strong);
+  padding: 14px 16px;
+  max-width: none;
+}
+
+@media (min-width: 900px) {
+  .example-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- M4: Gegenüberstellung, Perspektivfragen ---------- */
+
+.contrast {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .contrast {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contrast-col {
+  border-radius: var(--radius-small);
+  padding: 14px 16px;
+  background: var(--bg);
+}
+
+.contrast-back {
+  border-left: 4px solid var(--line-strong);
+}
+
+.contrast-forward {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.perspective-examples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* A-04/A1: die Spalte wächst nicht mit der breitesten Tabelle mit */
+  gap: 20px;
+}
+
+.perspective-example {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+}
+
+@media (min-width: 600px) {
+  .perspective-example {
+    padding: 20px 24px;
+  }
+}
+
+.example-heading {
+  font-size: 1rem;
+  text-transform: none;
+  color: var(--accent-strong);
+}
+
+.example-text {
+  margin: 8px 0 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--bg);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+}
+
+.question {
+  border-top: 1px dashed var(--line);
+  padding: 12px 0 6px;
+}
+
+.question-text {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.question-number {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px 2.3em;
+}
+
+.feedback {
+  margin-left: 2.3em;
+  min-height: 1.6em;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.feedback.is-right {
+  color: var(--ok);
+}
+
+.feedback.is-wrong {
+  color: var(--danger);
+}
+
+.question-result .reveal {
+  margin: 10px 0 0 2.3em;
+}
+
+/*
+ * Die grüne Fläche liegt auf dem Scrollbereich, nicht auf der Tabelle: Eine undurchsichtige Tabelle würde
+ * den Schatten am Rand verdecken (A-04, Variante A1). Darum steht auch der Tabellentitel auf der Fläche.
+ */
+.resolution-scroll {
+  --scroll-cover: var(--ok-soft);
+  margin-top: 12px;
+}
+
+.resolution {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.resolution caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 10px 16px 6px 12px;
+  color: var(--ok);
+}
+
+.resolution th,
+.resolution td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-top: 1px solid rgb(29 101 56 / 25%);
+}
+
+.resolution th {
+  width: 42%;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.resolution .person {
+  font-weight: 700;
+}
+
+.kind-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ok);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ok);
+  vertical-align: 0.1em;
+}
+
+.anticipated {
+  margin-top: 4px;
+}
+
+@media (max-width: 599px) {
+  /*
+   * Die Auflösung bleibt auf allen Breiten eine echte Tabelle (A-04, Entscheidung 2026-11-24):
+   * Tabelle, Zeilen und Zellen bekommen nie display: block, flex, grid oder contents.
+   * Auf schmalen Bildschirmen wird nur der seitliche Zellenabstand kleiner.
+   */
+  .resolution caption {
+    padding-left: 8px;
+  }
+
+  .resolution th,
+  .resolution td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .choices,
+  .feedback,
+  .question-result .reveal {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 479px) {
+  /* kompakter wie in M3 (A-04, Variante A1); was dann noch nicht passt, verschiebt sich im eigenen Bereich */
+  .resolution {
+    font-size: 0.84rem;
+  }
+
+  .resolution caption {
+    padding-left: 5px;
+  }
+
+  .resolution th,
+  .resolution td {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+.perspective-summary {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.perspective-summary:empty {
+  display: none;
+}
+
+.reset {
+  margin-top: 14px;
+}
+
+/* ---------- Bedienelemente ---------- */
+
+button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+button:hover {
+  background: var(--accent-strong);
+}
+
+button.secondary,
+button.choice {
+  background: var(--surface);
+  color: var(--accent-strong);
+}
+
+button.secondary:hover,
+button.choice:hover {
+  background: var(--accent-soft);
+}
+
+/* deaktiviert, z. B. „Notizen leeren“ bei leeren Feldern (Entscheidung 2026-11-25); nicht nur über Farbe erkennbar */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+button.secondary:disabled:hover {
+  background: var(--surface);
+}
+
+button:not(.secondary):disabled:hover {
+  background: var(--accent);
+}
+
+button.choice[aria-pressed='true'] {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ---------- M5: Definition und Reflexion ---------- */
+
+.definition {
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: var(--accent-soft);
+  font-size: 1.1rem;
+}
+
+.reflection {
+  margin-top: 28px !important;
+  background: var(--reflect-soft);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--reflect);
+  padding: 20px 18px;
+}
+
+@media (min-width: 600px) {
+  .reflection {
+    padding: 24px 28px;
+  }
+}
+
+.reflection > * + * {
+  margin-top: 14px;
+}
+
+.reflection-heading {
+  font-size: 1.2rem;
+  color: var(--reflect);
+}
+
+.reflection-privacy {
+  display: flex;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 5.5em;
+  field-sizing: content;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  hyphens: manual;
+}
+
+.reflection-actions,
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.confirm {
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-small);
+  padding: 12px 14px;
+}
+
+.confirm-actions {
+  margin-top: 10px;
+}
+
+.reflection-status {
+  min-height: 1.6em;
+  font-weight: 600;
+  color: var(--reflect);
+}
+
+/* ---------- M6: Optionale Vertiefung, Lernkarten ---------- */
+
+.optional-section {
+  margin-top: 28px !important;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+}
+
+@media (min-width: 600px) {
+  .optional-section {
+    padding: 22px 24px;
+  }
+}
+
+.optional-section > * + * {
+  margin-top: 16px;
+}
+
+.optional-heading {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.cards-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Eine Karte pro Zeile auf jeder Breite (Entscheidung 2026-11-25, ersetzt A-01 „höchstens zwei Spalten“):
+   Die Rückseiten tragen lange Originalabsätze (Z. 35: 1 034 Zeichen). Jede Karte nutzt die Breite des
+   Inhaltsbereichs, höchstens 960 px; die Höhe ergibt sich aus dem Inhalt (keine feste Höhe, kein eigener
+   Scrollbereich). */
+.cards-grid {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 960px;
+}
+
+.term-card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.term-card.is-flipped {
+  background: var(--warm-soft);
+  border-color: var(--warm);
+}
+
+/* Der Begriff ist der Kopf der Karte und bleibt beim Umdrehen an derselben Stelle (Entscheidung 2026-11-25). */
+.card-term {
+  font-size: 1.25rem;
+  padding: 18px 18px 0;
+}
+
+.card-front {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 18px 18px;
+}
+
+.card-prompt {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.card-back-inner {
+  padding: 8px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.card-text {
+  font-size: 0.98rem;
+}
+
+.cards-grid[data-animate='true'] .term-card.is-flipped .card-back-inner,
+.cards-grid[data-animate='true'] .term-card:not(.is-flipped) .card-front {
+  animation: fade-in 150ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Abschluss ---------- */
+
+.closing {
+  margin-top: 48px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 18px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+@media (min-width: 600px) {
+  .closing {
+    padding: 32px 36px;
+  }
+}
+
+.closing h2 {
+  font-size: 1.6rem;
+}
+
+.closing-summary {
+  margin-top: 12px;
+}
+
+.to-top {
+  margin-top: 16px;
+}
+
+/* ---------- Eigene Grafiken: G-1, G-2, G-5, G-6, ANI-2 (Freigabe der Umsetzung 2026-11-25) ---------- */
+
+/*
+ * Gemeinsame Bildsprache (planning/MEDIEN_KONZEPTE.md, Abschnitt 1): Personen ohne Gesicht – gefüllt = denkt bzw.
+ * deutet, gestrichelt = in Gedanken angenommen, grau = beteiligt; Gedankenblase; Deutungspfeil gestrichelt,
+ * Handlungspfeil durchgezogen; Zeitachse von links („Vorher“) nach rechts („Nachher“).
+ * Linien und Konturen mindestens 3:1 gegen den Hintergrund, Beschriftungen echter Text ab 14 px.
+ * Farbe trägt nie allein Bedeutung (gefüllt/gestrichelt, Nummer, Beschriftung).
+ */
+.graphic {
+  margin: 18px 0 0;
+}
+
+.graphic-note {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.pict-person {
+  overflow: visible;
+}
+
+.pict-at .pict-person,
+.ani2-stack .pict-person {
+  display: block;
+  width: 28px;
+  height: 35px;
+}
+
+.pict-person circle,
+.pict-person path {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pict-person.is-filled circle,
+.pict-person.is-filled path {
+  fill: var(--accent);
+  stroke: var(--accent-strong);
+}
+
+.pict-person.is-assumed circle,
+.pict-person.is-assumed path {
+  fill: var(--surface);
+  stroke: var(--accent-strong);
+  stroke-dasharray: 3 2.4;
+}
+
+.pict-person.is-neutral circle,
+.pict-person.is-neutral path {
+  fill: var(--surface);
+  stroke: var(--ink-soft);
+  stroke-width: 1.6;
+}
+
+.pict-bubble {
+  display: block;
+  width: 30px;
+  height: 24px;
+  overflow: visible;
+}
+
+.pict-bubble.is-left {
+  transform: scaleX(-1);
+}
+
+.pict-bubble circle,
+.pict-bubble ellipse,
+.g2-bubble circle,
+.g2-bubble ellipse,
+.g2-small-bubble circle,
+.g2-small-bubble ellipse {
+  fill: var(--surface);
+  stroke: var(--accent-strong);
+  stroke-width: 1.6;
+}
+
+.pict-at {
+  position: absolute;
+  display: block;
+}
+
+.pict-at.on-top {
+  z-index: 2;
+}
+
+.pict-at.is-full {
+  bottom: 0;
+}
+
+.pict-varrow {
+  display: block;
+  width: 12px;
+  height: 100%;
+  overflow: visible;
+}
+
+.pict-varrow path,
+.g5-arrow path,
+.g1-arrow path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pict-varrow.is-interpret path,
+.g5-arrow path {
+  stroke: var(--accent-strong);
+}
+
+.pict-varrow.is-interpret .pict-shaft,
+.g5-arrow .pict-shaft {
+  stroke-dasharray: 4 3;
+}
+
+.pict-varrow.is-act path,
+.g1-arrow path {
+  stroke: var(--ink);
+}
+
+.pict-varrow.is-act .pict-head {
+  fill: var(--ink);
+}
+
+/* Deutungslinie in Höhe der Gedankenblase (--line-y) und ihre Ecke zur anderen Bahn */
+.pict-hline {
+  position: absolute;
+  top: calc(var(--line-y) - 1px);
+  border-top: 2px dashed var(--accent-strong);
+}
+
+.pict-corner {
+  position: absolute;
+  border: 0 dashed var(--accent-strong);
+}
+
+.pict-corner.to-down {
+  top: calc(var(--line-y) - 1px);
+  bottom: 0;
+  border-top-width: 2px;
+}
+
+.pict-corner.to-up {
+  top: 0;
+  height: calc(var(--line-y) + 1px);
+  border-bottom-width: 2px;
+}
+
+.pict-corner.from-left {
+  border-right-width: 2px;
+}
+
+.pict-corner.from-right {
+  border-left-width: 2px;
+}
+
+/* Nummernkreise ①②③ wie die Fragenummern */
+.pict-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pict-tag {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ok);
+  background: var(--surface);
+  color: var(--ok);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pict-tag.is-plain {
+  white-space: normal;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+/* Zwei Bahnen über der Zeitachse (G-6, ANI-2); Aufbau in components/LaneDiagram.tsx */
+.lanes {
+  container-type: inline-size;
+  --lane-h: 62px;
+  --link-h: 34px;
+  --line-y: 12px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.lanes-grid {
+  display: grid;
+  grid-template-columns: [before] minmax(0, 1fr) [mid] minmax(0, 0.35fr) [after] minmax(0, 1.5fr) [end];
+  max-width: 640px;
+}
+
+.lane,
+.lane-link,
+.lane-axis {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.lane {
+  background: var(--bg);
+  border-radius: var(--radius-small);
+}
+
+/* schmal: Beschriftung über der oberen und unter der unteren Bahn, damit keine Verbindung sie kreuzt */
+.lane-top {
+  grid-template-rows: auto var(--lane-h);
+}
+
+.lane-bottom {
+  grid-template-rows: var(--lane-h) auto;
+}
+
+.lane-label {
+  grid-column: before / end;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.lane-top .lane-label {
+  grid-row: 1;
+  padding-bottom: 0;
+}
+
+.lane-bottom .lane-label {
+  grid-row: 2;
+  padding-top: 0;
+}
+
+.lane-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.lane-top .lane-cell {
+  grid-row: 2;
+}
+
+.lane-bottom .lane-cell,
+.lane-link .lane-cell {
+  grid-row: 1;
+}
+
+.lane-before {
+  grid-column: before;
+}
+
+.lane-before.is-span {
+  grid-column: before / end;
+}
+
+.lane-mid {
+  grid-column: mid;
+}
+
+.lane-after {
+  grid-column: after;
+}
+
+.lane-link {
+  height: var(--link-h);
+}
+
+.lane-axis {
+  margin-top: 8px;
+  row-gap: 2px;
+}
+
+.axis-line {
+  grid-column: before / end;
+  grid-row: 1;
+  position: relative;
+  height: 10px;
+}
+
+.axis-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 2px;
+  top: 4px;
+  border-top: 2px solid var(--ink-soft);
+}
+
+.axis-line::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-left: 10px solid var(--ink-soft);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.axis-label {
+  grid-row: 2;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.axis-before {
+  grid-column: before;
+  padding-left: 26px;
+}
+
+.axis-after {
+  grid-column: after;
+  padding-left: 8px;
+}
+
+@container (min-width: 460px) {
+  .lanes-grid {
+    grid-template-columns: [label] minmax(9rem, 1fr) [before] minmax(0, 1fr) [mid] minmax(0, 0.6fr) [after] minmax(0, 1.4fr) [end];
+  }
+
+  .lane-top,
+  .lane-bottom {
+    grid-template-rows: minmax(var(--lane-h), auto);
+  }
+
+  .lane-top .lane-label,
+  .lane-bottom .lane-label {
+    grid-column: label;
+    grid-row: 1;
+    align-self: center;
+    padding: 6px 10px;
+  }
+
+  .lane-top .lane-cell,
+  .lane-bottom .lane-cell {
+    grid-row: 1;
+  }
+}
+
+/* G-6 in jeder Auflösung, über der Tabelle */
+.g6 {
+  margin: 16px 0 14px;
+}
+
+/* ANI-2 nach der Gegenüberstellung Z. 19/20 */
+.ani2 {
+  margin: 20px 0 0;
+}
+
+.ani2-rows {
+  display: grid;
+  gap: 16px;
+}
+
+.ani2-row {
+  display: grid;
+  gap: 6px;
+}
+
+.ani2-title {
+  font-weight: 700;
+}
+
+.pict-at.ani2-event {
+  right: 4px;
+}
+
+.ani2-stack {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 35px;
+}
+
+.ani2-stack > span {
+  position: absolute;
+  inset: 0;
+}
+
+.ani2-was {
+  opacity: 0;
+}
+
+.ani2-play {
+  margin-top: 12px;
+}
+
+/* G-5 über der Ebenen-Tabelle */
+.g5 {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 18px;
+}
+
+@media (min-width: 700px) {
+  .g5 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.g5-field {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  padding: 12px;
+}
+
+.g5-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.g5-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 8px;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.g5-person {
+  grid-column: 1;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+  align-self: end;
+}
+
+.g5-level {
+  grid-column: 1;
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 6px;
+}
+
+.g5-col3 {
+  grid-column: 3;
+}
+
+.g5-level.is-strong {
+  border: 2px solid var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* vorhanden, aber nicht Ausgangspunkt: vollständig gezeichnet und beschriftet, nicht hervorgehoben */
+.g5-level.is-faint {
+  border: 2px dashed var(--ink-soft);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.g5-arrow {
+  grid-column: 2;
+  display: block;
+  width: 36px;
+  height: 12px;
+  overflow: visible;
+}
+
+/* keine Trennung innerhalb von Wörtern (A-05); Umbruch nur an Leerzeichen und vorhandenen Bindestrichen */
+.g5-grid > * {
+  overflow-wrap: normal;
+}
+
+@media (max-width: 479px) {
+  /* gemessen 2026-11-25: „empathisierte“ braucht bei 320 px ca. 94 px; so bleiben je Person ca. 99 px */
+  .g5-field {
+    padding: 10px 8px;
+  }
+
+  .g5-grid {
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    column-gap: 4px;
+  }
+
+  .g5-arrow {
+    width: 28px;
+  }
+}
+
+.g5-faint-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Nachbildungen G-1 und G-2 im Abbildungsrahmen */
+.figure-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.figure-frame .figure-marker {
+  color: var(--ink-soft);
+}
+
+.repro-graphic {
+  display: flex;
+  justify-content: center;
+}
+
+.figure-note.repro-note {
+  max-width: none;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.g1 {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(20px, 8vw, 96px);
+  padding: 4px 0;
+}
+
+.g1-person {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  max-width: 11rem;
+  text-align: center;
+}
+
+.g1-role {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.g1-arrow {
+  display: block;
+  width: 12px;
+  height: 30px;
+  overflow: visible;
+}
+
+.g1 .pict-person {
+  display: block;
+  width: 40px;
+  height: 50px;
+}
+
+.g1-name {
+  font-size: 0.9375rem;
+}
+
+.g2 {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+/* G-7 Definitionsgrafik unter Z. 29 in M5 (Freigabe 2026-11-25); Aufbau in modules/DefinitionGraphic.tsx */
+.g7 {
+  --line-y: 12px;
+}
+
+.g7-wrap {
+  container-type: inline-size;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+/* schmal: eine Spalte, Teil 1 bis 6 untereinander; links die Personen und der Deutungspfeil */
+.g7-grid {
+  display: grid;
+  grid-template-columns: [icon] 64px [text] minmax(0, 1fr) [end];
+  grid-template-rows: repeat(6, auto);
+  max-width: 640px;
+}
+
+.g7-band {
+  grid-column: icon / end;
+  background: var(--bg);
+  border-radius: var(--radius-small);
+}
+
+.g7-band-me {
+  grid-row: 1 / 3;
+}
+
+.g7-band-other {
+  grid-row: 4 / 7;
+}
+
+.g7-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.g7-me-cell {
+  grid-column: icon;
+  grid-row: 1 / 3;
+  min-height: 52px;
+}
+
+.g7-me {
+  left: 4px;
+  top: 8px;
+}
+
+.g7-bubble {
+  left: 30px;
+  top: 0;
+}
+
+.g7-vline {
+  position: absolute;
+  left: 48px;
+  top: 17px;
+  bottom: 0;
+  border-left: 2px dashed var(--accent-strong);
+}
+
+.g7-n-link {
+  grid-column: icon;
+  grid-row: 3;
+  min-height: 34px;
+}
+
+.g7-n-link .g7-vline {
+  top: 0;
+  bottom: 6px;
+}
+
+.g7-head {
+  position: absolute;
+  left: 43px;
+  bottom: 0;
+  width: 12px;
+  height: 9px;
+  overflow: visible;
+}
+
+.g7-head path {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.g7-other-cell {
+  grid-column: icon;
+  grid-row: 4 / 7;
+  min-height: 50px;
+}
+
+.g7-other {
+  left: 35px;
+  top: 6px;
+}
+
+.g7-part {
+  grid-column: text;
+  padding: 2px 10px;
+  font-weight: 600;
+}
+
+.g7-part1 {
+  grid-row: 1;
+  padding-top: 10px;
+}
+
+.g7-part2 {
+  grid-row: 2;
+  padding-bottom: 10px;
+}
+
+.g7-part3 {
+  grid-row: 3;
+  align-self: center;
+  padding-block: 6px;
+  color: var(--accent-strong);
+}
+
+.g7-part4 {
+  grid-row: 4;
+  padding-top: 10px;
+}
+
+.g7-part5 {
+  grid-row: 5;
+}
+
+.g7-part6 {
+  grid-row: 6;
+  padding-bottom: 10px;
+}
+
+.g7-wide {
+  display: none;
+}
+
+/* breit: zwei Bahnen über einer Zeitachse wie G-6; Teil 2 und Teil 5 an den Enden der Achse */
+@container (min-width: 520px) {
+  .g7-grid {
+    grid-template-columns: [before] minmax(0, 1fr) [mid] minmax(0, 1.1fr) [after] minmax(0, 1.4fr) [end];
+    grid-template-rows: [head] auto [top] minmax(62px, auto) [link] 34px [bottom] minmax(62px, auto) [axis] 10px [labels] auto;
+  }
+
+  .g7-narrow {
+    display: none;
+  }
+
+  .g7-wide {
+    display: block;
+  }
+
+  .g7-band {
+    grid-column: before / end;
+  }
+
+  .g7-band-me {
+    grid-row: top;
+  }
+
+  .g7-band-other {
+    grid-row: bottom;
+  }
+
+  .g7-me-cell {
+    grid-column: before;
+    grid-row: top;
+  }
+
+  .g7-me {
+    left: 26px;
+    top: 10px;
+  }
+
+  .g7-bubble {
+    left: 54px;
+  }
+
+  .g7-w-before {
+    grid-column: before;
+    grid-row: top;
+  }
+
+  .g7-w-mid {
+    grid-column: mid;
+    grid-row: top;
+  }
+
+  .g7-w-after {
+    grid-column: after;
+    grid-row: top;
+  }
+
+  .g7-w-link {
+    grid-column: after;
+    grid-row: link;
+  }
+
+  .g7-other-cell {
+    grid-column: after;
+    grid-row: bottom;
+  }
+
+  .g7-other {
+    left: 8px;
+    top: 10px;
+  }
+
+  .g7-part1 {
+    grid-column: before / end;
+    grid-row: head;
+    padding: 0 10px 6px;
+  }
+
+  .g7-part2 {
+    grid-column: before / after;
+    grid-row: labels;
+    padding: 2px 0 0 26px;
+    color: var(--ink-soft);
+  }
+
+  .g7-part3 {
+    grid-column: mid;
+    grid-row: top;
+    align-self: start;
+    padding: 20px 6px 8px;
+  }
+
+  .g7-part4 {
+    grid-column: before / after;
+    grid-row: bottom;
+    align-self: center;
+    text-align: right;
+    padding: 8px 12px;
+  }
+
+  .g7-part5 {
+    grid-column: after;
+    grid-row: labels;
+    padding: 2px 0 0 8px;
+    color: var(--ink-soft);
+  }
+
+  .g7-part6 {
+    grid-column: after;
+    grid-row: bottom;
+    align-self: center;
+    padding: 8px 8px 8px 44px;
+  }
+
+  .g7-grid .g7-axis {
+    grid-column: before / end;
+    grid-row: axis;
+    margin-top: 0;
+  }
+}
+
+/* VID-1-Platzhalter in M4 (Freigabe 2026-11-25): deutlich als Platzhalter erkennbar, ohne Wiedergabe-Elemente */
+.video-placeholder {
+  margin: 24px 0 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 2px dashed var(--ink-soft); /* Rahmen mindestens 3:1, damit der Platzhalter deutlich erkennbar ist */
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(45deg, #fbfaf7 0 12px, #f4f2ec 12px 24px);
+  padding: 14px 16px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.video-placeholder-icon {
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  margin-top: 0.1em;
+}
+
+/* ---------- Bewegung, Kontrastmodus ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  /* eigene Grafiken: Linien und Konturen in Systemfarben; gefüllt, gestrichelt, durchgezogen bleiben unterscheidbar */
+  .pict-person.is-filled circle,
+  .pict-person.is-filled path {
+    fill: CanvasText;
+    stroke: CanvasText;
+  }
+
+  .pict-person.is-assumed circle,
+  .pict-person.is-assumed path,
+  .pict-person.is-neutral circle,
+  .pict-person.is-neutral path,
+  .pict-bubble circle,
+  .pict-bubble ellipse,
+  .g2-bubble circle,
+  .g2-bubble ellipse,
+  .g2-small-bubble circle,
+  .g2-small-bubble ellipse {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .pict-varrow.is-interpret path,
+  .pict-varrow.is-act path,
+  .g5-arrow path,
+  .g1-arrow path {
+    stroke: CanvasText;
+  }
+
+  .pict-varrow.is-act .pict-head {
+    fill: CanvasText;
+  }
+
+  /* Pfeilspitze der Zeitachse: Dreieck aus Rahmenlinien, im Kontrastmodus sonst ein Quadrat */
+  .axis-line::after {
+    forced-color-adjust: none;
+    border-left-color: CanvasText;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  .pict-badge {
+    forced-color-adjust: none;
+    background: CanvasText;
+    color: Canvas;
+  }
+
+  .lane,
+  .g7-band,
+  .g5-field,
+  .figure-frame {
+    border: 1px solid CanvasText;
+  }
+
+  .g7-head path {
+    stroke: CanvasText;
+  }
+
+  .module,
+  .page-head-goals,
+  .term-card,
+  .closing,
+  .perspective-example {
+    border: 1px solid CanvasText;
+  }
+}

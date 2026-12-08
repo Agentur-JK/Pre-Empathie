@@ -1,0 +1,630 @@
+{
+  "texts": {
+    "E-01": "Pre-Empathie – Selbstlerneinheit",
+    "E-02": "Selbstlerneinheit zum Begriff Pre-Empathie – Prototyp",
+    "E-03": "Zum Inhalt springen",
+    "E-04": "Selbstlerneinheit",
+    "E-05": "Pre-Empathie",
+    "E-06": "Einen Begriff Schritt für Schritt aufbauen",
+    "E-07": "ca. 24 Minuten für die Lernstrecke, zusätzlich ca. 6 Minuten für die optionale Vertiefung",
+    "E-08": "In dieser Einheit erfährst du:",
+    "E-09": "wer an Empathie beteiligt ist und was mit „mentaler Empathie“ gemeint ist",
+    "E-10": "was sich ändert, wenn man Vorher und Nachher umdreht",
+    "E-11": "wie eine vorläufige Definition von Pre-Empathie für die Zusammenarbeit lautet",
+    "E-12": "warum der Begriff „Pre-Empathie“ heißt – und nicht anders",
+    "E-13": "Diese Seite speichert nichts und überträgt keine Eingaben. Deine Notizen bleiben nur, solange das Fenster geöffnet ist.",
+    "E-14": "Abschnitte",
+    "E-15": "Du bist hier:",
+    "E-16": "Weiter zum nächsten Abschnitt",
+    "E-17": "Abschluss",
+    "E-18": "Nach oben",
+    "E-19": "Ein selbst erfundener Begriff",
+    "E-20": "Zwei Rollen: empathisch und empathisiert",
+    "E-21": "Mentale Empathie: begründet raten, was andere denken",
+    "E-22": "Vorher und Nachher umgedreht",
+    "E-23": "Eine vorläufige Definition für die Zusammenarbeit",
+    "E-24": "Warum gerade „Pre-Empathie“?",
+    "E-25": "Einstieg",
+    "E-26": "Empathie",
+    "E-27": "Mentale Empathie",
+    "E-28": "Vor-Denken",
+    "E-29": "Definition",
+    "E-30": "Der Name",
+    "E-31": "Lesen",
+    "E-32": "Entdecken",
+    "E-33": "Reflexion",
+    "E-34": "Lernkarten",
+    "E-35": "Ein Begriff, den es so noch nicht gab: Warum wurde er erfunden – und wie wird er aufgebaut?",
+    "E-36": "Alles beginnt mit einem bekannten Wort: Empathie. Wer ist beteiligt, wenn jemand empathisch ist?",
+    "E-37": "Woran denkst du bei „Empathie“ zuerst – eher ans Fühlen oder ans Denken?",
+    "E-38": "Jetzt dreht der Text die Zeit um. Was wird aus den Beispielen, wenn man sie in die Zukunft weiterdenkt?",
+    "E-39": "Aus den Beispielen wird eine Definition. Was bedeutet sie für deine eigene Zusammenarbeit?",
+    "E-40": "Ist „Pre-Empathie“ ein guter Name? Der Autor hat auch andere Begriffe geprüft.",
+    "E-42": "Welche Ebene liegt auf welcher Seite?",
+    "E-43": "Sichtweise",
+    "E-44": "empathische Person",
+    "E-45": "empathisierte Person",
+    "E-46": "einige Definitionen von „kognitiver Empathie“",
+    "E-47": "Überlegungen des Autors",
+    "E-48": "kognitiv",
+    "E-49": "emotional",
+    "E-50": "kognitiv-mental",
+    "E-51": "Eigene Übersicht zum Text, keine Abbildung aus dem Original.",
+    "E-52": "Merk dir diese drei Situationen – in Schritt 3 tauchen sie wieder auf.",
+    "E-53": "Lies die vier Beispiele. Die Ich-Person ist die Person, die im Text „ich“ sagt. Prüfe bei jedem Beispiel drei Fragen: Wer denkt hier voraus? Wessen zukünftiges Denken oder Handeln wird angenommen? Welche Handlung oder Erwartung ergibt sich daraus? Wähle bei den ersten beiden Fragen eine Antwort, danach erscheint die Auflösung. Es gibt keine Punkte, und nichts wird gespeichert.",
+    "E-54": "Wer denkt hier voraus?",
+    "E-55": "Ich-Person",
+    "E-57": "Genau.",
+    "E-58": "Schau noch einmal hin.",
+    "E-63": "In drei der vier Beispiele denkt nicht die Ich-Person voraus, sondern ihr Gegenüber. Angenommen wird dort das zukünftige Denken oder Handeln der Ich-Person.",
+    "E-64": "Auswahl zurücksetzen",
+    "E-65": "Beispiel {n}",
+    "E-66": "Deine Notizen",
+    "E-67": "Deine Notizen werden weder gespeichert noch übertragen. Sie verschwinden, wenn du die Seite schließt oder neu lädst. Du kannst sie kopieren oder als Textdatei sichern.",
+    "E-68": "Denk an eine konkrete Zusammenarbeit: Welchen Arbeitsschritt erledigst du, bevor eine andere Person mit deinem Ergebnis weiterarbeitet?",
+    "E-69": "Was wird diese Person beim nächsten Arbeitsschritt vermutlich denken und/oder tun?",
+    "E-70": "Woran machst du diese Annahme fest? Welche Indizien hast du?",
+    "E-72": "Notizen kopieren",
+    "E-73": "Als Textdatei speichern",
+    "E-74": "Notizen leeren",
+    "E-75": "Alle Notizen wirklich leeren? Das lässt sich nicht rückgängig machen.",
+    "E-76": "Ja, leeren",
+    "E-77": "Abbrechen",
+    "E-78": "In die Zwischenablage kopiert.",
+    "E-79": "Kopieren ist hier nicht möglich. Markiere den Text und kopiere ihn selbst.",
+    "E-80": "Textdatei erstellt.",
+    "E-81": "Notizen geleert.",
+    "E-82": "Noch keine Notizen vorhanden.",
+    "E-83": "meine-notizen-pre-empathie.txt",
+    "E-84": "Meine Notizen – Selbstlerneinheit Pre-Empathie",
+    "E-85": "Erstellt am {Datum}",
+    "E-86": "(keine Notiz)",
+    "E-87": "So funktionieren die Karten: Überlege zuerst, wie der Autor den Begriff wohl beurteilt. Dann dreh die Karte um und lies seine Begründung im Originaltext.",
+    "E-88": "Tipp: Auch wenn du die Liste überspringst – die Karten „Futur II-Empathie“ und „Hellsehen und Gedankenlesen“ enthalten eine Leitfrage und drei wesentliche Aspekte der Pre-Empathie.",
+    "E-89": "Beim Überlegen übst du übrigens, was Schritt 2 beschreibt: begründet raten, was ein Gegenüber denkt.",
+    "E-90": "Theory of Mind (ToM)",
+    "E-91": "Kognitive Empathie",
+    "E-92": "Präventive Empathie oder vorsorgende Empathie",
+    "E-93": "Futur II-Empathie",
+    "E-94": "Co-Empathie",
+    "E-95": "Hellsehen und Gedankenlesen",
+    "E-96": "pré-empathie",
+    "E-97": "Prä-Empathie",
+    "E-98": "Wie beurteilt der Autor diesen Begriff?",
+    "E-99": "Umdrehen",
+    "E-100": "Zurückdrehen",
+    "E-101": "Alle Karten umdrehen",
+    "E-102": "Alle Karten zurückdrehen",
+    "E-103": "Karte {n} von 8",
+    "E-104": "Die Einheit baut den Begriff in fünf Schritten auf: von Empathie und ihren zwei Rollen über mentale Empathie als begründetes Raten bis zur Vorwegnahme dessen, was ein Gegenüber künftig denken und/oder tun könnte. In der optionalen Vertiefung wird deutlich, warum der Autor den Namen „Pre-Empathie“ trotz seiner Schwächen anderen Begriffen vorzieht.",
+    "E-111": "Dieser Abschnitt konnte nicht angezeigt werden. Lade die Seite neu.",
+    "E-112": "Abschnitt {n}",
+    "E-115": "ich",
+    "E-116": "Gegenüber",
+    "E-117": "Wessen zukünftiges Denken oder Handeln wird angenommen?",
+    "E-118": "Welche Handlung oder Erwartung ergibt sich daraus?",
+    "E-119": "Person, die die E-Mail geschrieben hat",
+    "E-120": "Verkäuferin",
+    "E-121": "Autofahrer",
+    "E-122": "Bewerberin",
+    "E-123": "Auflösung zeigen",
+    "E-124": "Perspektiven in diesem Beispiel",
+    "E-125": "Denken",
+    "E-126": "Handeln",
+    "E-127": "Die Person, die die E-Mail geschrieben hat, wird erkennen, dass Jöran mein Vorname ist, nachdem ich meine Antwort mit der Unterschrift „Jöran Muuß-Merholz“ geschickt habe.",
+    "E-128": "Die Ich-Person wird noch feilschen.",
+    "E-129": "Die Ich-Person wird die Lichthupe als Signal verstehen und ihr Licht einschalten.",
+    "E-130": "Die Ich-Person würde eine wahrhaftige Antwort der Bewerberin („Das wäre schon ein mittelgroßes Problem.“) als mangelndes Engagement missinterpretieren.",
+    "E-131": "Die Ich-Person hält es nicht für notwendig, das Missverständnis ausdrücklich zu thematisieren, und antwortet mit der Unterschrift „Jöran Muuß-Merholz“.",
+    "E-132": "Die Verkäuferin verlangt fünf Euro, obwohl sie eigentlich auch mit einem Euro zufrieden wäre.",
+    "E-133": "Der Autofahrer, der mir nachts auf der Straße entgegenkommt, betätigt mehrmals die Lichthupe.",
+    "E-134": "Die Bewerberin antwortet zur Verschiebung des Bewerbungsgesprächs mit „kein Problem“.",
+    "E-135": "Übertrage die Definition oben auf deine eigene Zusammenarbeit.",
+    "E-136": "Optionale Vertiefung",
+    "E-138": "{n} / {gesamt}",
+    "E-140": "Vorher",
+    "E-141": "Nachher",
+    "E-142": "bereits passiert (ist)",
+    "E-143": "passieren wird",
+    "E-144": "Animation abspielen",
+    "E-145": "Noch einmal abspielen",
+    "E-146": "Eigene Darstellung zum Text, keine Abbildung aus dem Original.",
+    "E-147": "(Mentale) Pre-Empathie besteht darin, dass ich",
+    "E-148": "bei einem Arbeitsschritt",
+    "E-149": "in Gedanken vorwegnehme,",
+    "E-150": "was eine mit mir zusammenarbeitende Person",
+    "E-151": "beim nächsten Arbeitsschritt",
+    "E-152": "denken und/oder tun wird.",
+    "E-153": "Nachbildung nach der Bildbeschreibung im Text; das Original liegt nicht vor.",
+    "E-154": "Ebene vorhanden, aber nicht Ausgangspunkt",
+    "E-155": "Das Erklärvideo zum E-Mail-Beispiel ist in Planung"
+  },
+  "page": {
+    "title": "E-01",
+    "description": "E-02",
+    "skipLink": "E-03",
+    "context": "E-04",
+    "heading": "E-05",
+    "subtitle": "E-06",
+    "duration": "E-07",
+    "goalsIntro": "E-08",
+    "goals": [
+      "E-09",
+      "E-10",
+      "E-11",
+      "E-12"
+    ],
+    "privacy": "E-13",
+    "navLabel": "E-14",
+    "navCurrent": "E-15",
+    "next": "E-16",
+    "moduleCount": "E-138",
+    "closing": {
+      "heading": "E-17",
+      "summary": "E-104",
+      "toTop": "E-18"
+    },
+    "errorText": "E-111",
+    "errorTitle": "E-112"
+  },
+  "annotations": [
+    {
+      "line": 35,
+      "lang": "en",
+      "phrases": [
+        "Pre-Theory of Mind",
+        "Theory of Pre-Mind",
+        "Theory of Mind"
+      ]
+    },
+    {
+      "line": 41,
+      "lang": "fr",
+      "phrases": [
+        "pré-empathie"
+      ]
+    },
+    {
+      "line": 42,
+      "lang": "en",
+      "phrases": [
+        "pre-empathy"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M1",
+      "anchor": "m1",
+      "format": "text",
+      "title": "E-19",
+      "shortTitle": "E-25",
+      "typeLabel": "E-31",
+      "bridge": "E-35",
+      "blocks": [
+        {
+          "type": "heading",
+          "line": 1
+        },
+        {
+          "type": "paragraph",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "anchor": "m2",
+      "format": "text-figure",
+      "title": "E-20",
+      "shortTitle": "E-26",
+      "typeLabel": "E-31",
+      "bridge": "E-36",
+      "blocks": [
+        {
+          "type": "heading",
+          "line": 3
+        },
+        {
+          "type": "paragraph",
+          "line": 4
+        },
+        {
+          "type": "paragraph",
+          "line": 5
+        },
+        {
+          "type": "figure",
+          "marker": 6,
+          "caption": 7,
+          "reproduction": {
+            "kind": "G-1",
+            "note": "E-153",
+            "roles": [
+              "E-44",
+              "E-45"
+            ],
+            "names": [
+              "E-115",
+              "E-116"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "anchor": "m3",
+      "format": "text",
+      "title": "E-21",
+      "shortTitle": "E-27",
+      "typeLabel": "E-31",
+      "bridge": "E-37",
+      "blocks": [
+        {
+          "type": "heading",
+          "line": 8
+        },
+        {
+          "type": "paragraph",
+          "line": 9
+        },
+        {
+          "type": "paragraph",
+          "line": 10
+        },
+        {
+          "type": "levelTable",
+          "caption": "E-42",
+          "columns": [
+            "E-43",
+            "E-44",
+            "E-45"
+          ],
+          "rows": [
+            {
+              "header": "E-46",
+              "cells": [
+                "E-48",
+                "E-49"
+              ]
+            },
+            {
+              "header": "E-47",
+              "cells": [
+                "E-50",
+                "E-50"
+              ]
+            }
+          ],
+          "note": "E-51",
+          "graphic": {
+            "faint": "E-49",
+            "faintNote": "E-154"
+          }
+        },
+        {
+          "type": "paragraph",
+          "line": 11
+        },
+        {
+          "type": "paragraph",
+          "line": 12
+        },
+        {
+          "type": "paragraph",
+          "line": 13
+        },
+        {
+          "type": "exampleList",
+          "lines": [
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "remember",
+          "text": "E-52"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "anchor": "m4",
+      "format": "example-analysis",
+      "title": "E-22",
+      "shortTitle": "E-28",
+      "typeLabel": "E-32",
+      "bridge": "E-38",
+      "blocks": [
+        {
+          "type": "heading",
+          "line": 17
+        },
+        {
+          "type": "paragraph",
+          "line": 18
+        },
+        {
+          "type": "contrast",
+          "lines": [
+            19,
+            20
+          ]
+        },
+        {
+          "type": "timeReversal",
+          "titles": {
+            "empathy": "E-26",
+            "pre": "E-05"
+          },
+          "persons": {
+            "thinker": "E-44",
+            "other": "E-45"
+          },
+          "axis": {
+            "before": "E-140",
+            "after": "E-141"
+          },
+          "events": {
+            "past": "E-142",
+            "future": "E-143"
+          },
+          "play": "E-144",
+          "replay": "E-145",
+          "note": "E-146"
+        },
+        {
+          "type": "paragraph",
+          "line": 21
+        },
+        {
+          "type": "instruction",
+          "text": "E-53"
+        },
+        {
+          "type": "perspectiveAnalysis",
+          "questions": {
+            "who": "E-54",
+            "whose": "E-117",
+            "result": "E-118"
+          },
+          "self": "E-55",
+          "feedback": {
+            "right": "E-57",
+            "wrong": "E-58"
+          },
+          "reveal": "E-123",
+          "tableCaption": "E-124",
+          "kinds": {
+            "think": "E-125",
+            "act": "E-126"
+          },
+          "exampleLabel": "E-65",
+          "summary": "E-63",
+          "reset": "E-64",
+          "graphic": {
+            "before": "E-140",
+            "after": "E-141",
+            "note": "E-146"
+          },
+          "examples": [
+            {
+              "line": 22,
+              "counterpart": "E-119",
+              "who": "self",
+              "whose": "other",
+              "kind": "think",
+              "anticipated": "E-127",
+              "result": "E-131"
+            },
+            {
+              "line": 23,
+              "counterpart": "E-120",
+              "who": "other",
+              "whose": "self",
+              "kind": "act",
+              "anticipated": "E-128",
+              "result": "E-132"
+            },
+            {
+              "line": 24,
+              "counterpart": "E-121",
+              "who": "other",
+              "whose": "self",
+              "kind": "think",
+              "anticipated": "E-129",
+              "result": "E-133"
+            },
+            {
+              "line": 25,
+              "counterpart": "E-122",
+              "who": "other",
+              "whose": "self",
+              "kind": "think",
+              "anticipated": "E-130",
+              "result": "E-134"
+            }
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": 27,
+          "reproduction": {
+            "kind": "G-2",
+            "note": "E-153"
+          }
+        },
+        {
+          "type": "videoPlaceholder",
+          "text": "E-155"
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "anchor": "m5",
+      "format": "reflection",
+      "title": "E-23",
+      "shortTitle": "E-29",
+      "typeLabel": "E-33",
+      "bridge": "E-39",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "line": 28
+        },
+        {
+          "type": "paragraph",
+          "line": 29,
+          "variant": "definition"
+        },
+        {
+          "type": "definitionGraphic",
+          "fromLine": 29,
+          "parts": [
+            "E-147",
+            "E-148",
+            "E-149",
+            "E-150",
+            "E-151",
+            "E-152"
+          ],
+          "note": "E-146"
+        },
+        {
+          "type": "reflection",
+          "heading": "E-66",
+          "intro": "E-135",
+          "privacy": "E-67",
+          "prompts": [
+            "E-68",
+            "E-69",
+            "E-70"
+          ],
+          "actions": {
+            "copy": "E-72",
+            "export": "E-73",
+            "clear": "E-74"
+          },
+          "confirm": {
+            "question": "E-75",
+            "yes": "E-76",
+            "no": "E-77"
+          },
+          "status": {
+            "copied": "E-78",
+            "copyFailed": "E-79",
+            "exported": "E-80",
+            "cleared": "E-81",
+            "empty": "E-82"
+          },
+          "file": {
+            "name": "E-83",
+            "header": "E-84",
+            "date": "E-85",
+            "emptyAnswer": "E-86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "anchor": "m6",
+      "format": "term-cards",
+      "title": "E-24",
+      "shortTitle": "E-30",
+      "typeLabel": "E-34",
+      "bridge": "E-40",
+      "blocks": [
+        {
+          "type": "heading",
+          "line": 30
+        },
+        {
+          "type": "paragraph",
+          "line": 31
+        },
+        {
+          "type": "heading",
+          "line": 32
+        },
+        {
+          "type": "paragraph",
+          "line": 33
+        },
+        {
+          "type": "optionalSection",
+          "heading": "E-136",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "line": 34
+            },
+            {
+              "type": "note",
+              "kind": "tip",
+              "text": "E-88"
+            },
+            {
+              "type": "instruction",
+              "text": "E-87"
+            },
+            {
+              "type": "note",
+              "kind": "info",
+              "text": "E-89"
+            },
+            {
+              "type": "termCards",
+              "prompt": "E-98",
+              "flip": "E-99",
+              "unflip": "E-100",
+              "flipAll": "E-101",
+              "unflipAll": "E-102",
+              "cardLabel": "E-103",
+              "cards": [
+                {
+                  "term": "E-90",
+                  "lang": "en",
+                  "line": 35
+                },
+                {
+                  "term": "E-91",
+                  "line": 36
+                },
+                {
+                  "term": "E-92",
+                  "line": 37
+                },
+                {
+                  "term": "E-93",
+                  "line": 38
+                },
+                {
+                  "term": "E-94",
+                  "line": 39
+                },
+                {
+                  "term": "E-95",
+                  "line": 40
+                },
+                {
+                  "term": "E-96",
+                  "lang": "fr",
+                  "line": 41
+                },
+                {
+                  "term": "E-97",
+                  "line": 42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
